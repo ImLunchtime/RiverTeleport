@@ -1,0 +1,50 @@
+# RiverTeleport 主配置
+# 本文件为功能配置；消息文本与 Dialog 文本分别在 messages.yml 与 dialog.yml。
+# 文本使用 Adventure MiniMessage 格式，例如 <yellow>金色文字</yellow>。
+
+# ---- 传送后无敌 ----
+invulnerability:
+  # 本插件任何传送完成后，玩家获得的无敌秒数。
+  # 期间该玩家无法造成伤害，也不会受到任何伤害。0 = 关闭。
+  seconds: 3
+
+# ---- 传送预热 ----
+warmup:
+  # 传送前预热秒数。设为 0 关闭预热，指令后直接传送。
+  seconds: 3
+  # 预热期间玩家移动（超过约半格）是否取消本次传送。
+  cancel-on-move: true
+
+# ---- TPA / TPAHere ----
+tpa:
+  # 传送请求有效期（秒），过期后自动失效。
+  timeout-seconds: 60
+  # 同一玩家发起传送请求的最小间隔（秒）。0 = 无冷却。
+  cooldown-seconds: 0
+  # 请求被拒绝后，该发送者在多少秒内不能再次向同一玩家发起请求。0 = 关闭。
+  deny-cooldown-seconds: 30
+  # 是否允许跨世界传送。false 时目标位于其它世界将拒绝请求/传送。
+  allow-cross-world: true
+  # 收到传送请求时的提示音。
+  alert-sound:
+    # 是否启用提示音
+    enabled: true
+    # 音效类型（org.bukkit.Sound 枚举名），例如 BLOCK_ANVIL_LAND 为铁砧落地音
+    type: BLOCK_ANVIL_LAND
+    volume: 0.8
+    pitch: 1.0
+
+# ---- Home（家）----
+homes:
+  # 每个玩家默认可拥有的家数量上限。
+  # 拥有 riverteleport.bypasshomelimit 权限的玩家可绕过此限制。
+  max-per-player: 3
+  # /sethome 未提供名称时使用的默认名称。
+  default-name: "家"
+  # 家名称最大长度。
+  max-name-length: 24
+
+# ---- Warp（公共传送点）----
+warps:
+  # 传送点名称最大长度。
+  max-name-length: 24

@@ -1,0 +1,202 @@
+name: RiverTeleport
+version: '${version}'
+
+main: top.tmtec.riverTeleport.RiverTeleport
+api-version: '1.21.11'
+load: POSTWORLD
+folia-supported: true
+
+# Bedrock support: Floodgate sends native Forms for the menu screens; Geyser is
+# only used to detect Bedrock players who lack Floodgate (menus are refused then).
+# TPA request chat falls back to plain text with /ta /td hints on Bedrock.
+softdepend:
+  - floodgate
+  - Geyser-Spigot
+  - Geyser
+
+commands:
+  tpmt:
+    description: 打开 TPA 传送菜单
+    usage: /tpmt
+    permission: riverteleport.command.tpmt
+  tpmh:
+    description: 打开家传送菜单
+    usage: /tpmh
+    permission: riverteleport.command.tpmh
+  homes:
+    description: 家列表
+    usage: /homes [player]
+    permission: riverteleport.command.homes
+  sethome:
+    description: 设置一个家
+    usage: /sethome [name]
+    permission: riverteleport.command.sethome
+  home:
+    description: 传送回家
+    usage: /home [name]
+    permission: riverteleport.command.home
+  delhome:
+    description: 删除一个家
+    usage: /delhome <name>
+    permission: riverteleport.command.delhome
+  edithome:
+    description: 编辑一个家
+    usage: /edithome <name>
+    permission: riverteleport.command.edithome
+  tpa:
+    description: 请求传送到某个玩家
+    usage: /tpa <player>
+    permission: riverteleport.command.tpa
+  tpahere:
+    description: 请求某个玩家传送到你这里
+    usage: /tpahere <player>
+    permission: riverteleport.command.tpahere
+  tpaall:
+    description: 向所有在线玩家发送 TPAHere 请求
+    usage: /tpaall
+    permission: riverteleport.admin.tpaall
+  ta:
+    description: 接受一个传送请求（可指定玩家名）
+    usage: /ta [player]
+    aliases: [ tpaccept ]
+    permission: riverteleport.command.ta
+  td:
+    description: 拒绝一个传送请求（可指定玩家名）
+    usage: /td [player]
+    aliases: [ tpadeny ]
+    permission: riverteleport.command.td
+  warp:
+    description: 传送到公共传送点
+    usage: /warp <name>
+    permission: riverteleport.command.warp
+  back:
+    description: 返回上一次传送前的位置（若复活后未传送过则返回死亡地点）
+    usage: /back
+    permission: riverteleport.command.back
+  dback:
+    description: 返回上一次死亡的地点
+    usage: /dback
+    aliases: [ db, death ]
+    permission: riverteleport.command.dback
+  setwarp:
+    description: 设置一个公共传送点
+    usage: /setwarp <name>
+    permission: riverteleport.admin.setwarp
+  delwarp:
+    description: 删除一个公共传送点
+    usage: /delwarp <name>
+    permission: riverteleport.admin.delwarp
+  riverteleport:
+    description: RiverTeleport 管理指令
+    usage: /riverteleport reload
+    permission: riverteleport.admin.reload
+
+permissions:
+  # ---- 绕过类 ----
+  riverteleport.bypasswarmup:
+    description: 绕过传送预热时间
+    default: op
+  riverteleport.bypasshomelimit:
+    description: 绕过家数量上限
+    default: op
+
+  # ---- 命令权限（命令子节点） ----
+  riverteleport.command.tpmt:
+    description: 打开 TPA 菜单
+    default: true
+  riverteleport.command.tpmh:
+    description: 打开家菜单
+    default: true
+  riverteleport.command.homes:
+    description: 家列表
+    default: true
+  riverteleport.command.sethome:
+    description: 设置家
+    default: true
+  riverteleport.command.home:
+    description: 传送回家
+    default: true
+  riverteleport.command.delhome:
+    description: 删除家
+    default: true
+  riverteleport.command.edithome:
+    description: 编辑家
+    default: true
+  riverteleport.command.tpa:
+    description: 发起 TPA
+    default: true
+  riverteleport.command.tpahere:
+    description: 发起 TPAHere
+    default: true
+  riverteleport.command.ta:
+    description: 接受传送
+    default: true
+  riverteleport.command.td:
+    description: 拒绝传送
+    default: true
+  riverteleport.command.warp:
+    description: 传送到传送点
+    default: true
+  riverteleport.command.back:
+    description: 返回上一次传送前的位置
+    default: true
+  riverteleport.command.dback:
+    description: 返回上一次死亡的地点
+    default: true
+  riverteleport.command.setwarp:
+    description: 设置传送点
+    default: op
+  riverteleport.command.delwarp:
+    description: 删除传送点
+    default: op
+  riverteleport.command.*:
+    description: 所有 RiverTeleport 指令
+    default: true
+    children:
+      riverteleport.command.tpmt: true
+      riverteleport.command.tpmh: true
+      riverteleport.command.homes: true
+      riverteleport.command.sethome: true
+      riverteleport.command.home: true
+      riverteleport.command.delhome: true
+      riverteleport.command.edithome: true
+      riverteleport.command.tpa: true
+      riverteleport.command.tpahere: true
+      riverteleport.command.ta: true
+      riverteleport.command.td: true
+      riverteleport.command.warp: true
+      riverteleport.command.back: true
+      riverteleport.command.dback: true
+      riverteleport.command.setwarp: true
+      riverteleport.command.delwarp: true
+
+  # ---- 管理节点 ----
+  riverteleport.admin.viewhomes:
+    description: /homes [player] 可查看其他玩家的家
+    default: op
+  riverteleport.admin.reload:
+    description: /riverteleport reload
+    default: op
+  # 注意：默认 false —— 连 OP 也不会自动拥有，需要权限插件显式授予。
+  # 故意不加入 riverteleport.admin.* 子节点，以免默认 op 组直接获得。
+  riverteleport.admin.tpaall:
+    description: /tpaall 向所有在线玩家发送 TPAHere 请求
+    default: false
+  riverteleport.admin.setwarp:
+    description: /setwarp
+    default: op
+  riverteleport.admin.warp:
+    description: /warp 任意传送
+    default: op
+  riverteleport.admin.delwarp:
+    description: /delwarp
+    default: op
+  riverteleport.admin.*:
+    description: 所有 RiverTeleport 管理节点
+    default: op
+    children:
+      riverteleport.admin.viewhomes: true
+      riverteleport.admin.reload: true
+      riverteleport.admin.setwarp: true
+      riverteleport.admin.warp: true
+      riverteleport.admin.delwarp: true

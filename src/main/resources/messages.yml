@@ -1,0 +1,99 @@
+# RiverTeleport 消息文本（Adventure MiniMessage 格式）
+# 常用颜色：<gray> <white> <yellow> <green> <red> <gold> <aqua> <dark_green> <dark_red>
+# 支持点击事件：<click:run_command:'/命令'>文字</click>  悬停提示：<hover:show_text:'文字'>文字</hover>
+# 占位符使用 <name> 形式，如 <player> <name> <seconds> <world> <x> <y> <z> <limit> <count> <time>
+
+prefix: "<gray>[<aqua>RiverTP</aqua>] "
+
+errors:
+  no-permission: "<red>你没有权限执行此操作。"
+  not-a-player: "<red>该指令只能由玩家执行。"
+  player-not-found: "<red>找不到玩家 <yellow><player></yellow>。"
+  internal: "<red>发生内部错误，请查看服务端控制台。"
+  menu-floodgate-required: "<red>菜单需要 Floodgate 才能显示给基岩版玩家，需要服务器管理员安装 Floodgate 才可显示菜单。目前你只能用指令操作。"
+
+# ---- 传送预热 ----
+teleport:
+  # 预热时每 1 秒更新的 Title / Subtitle
+  warmup-title: "<gold>即将传送…"
+  warmup-subtitle: "<white><seconds>"
+  warmup-cancelled: "<red>传送已取消，因为你移动了。"
+  completed: "<green>传送完成。"
+  failed: "<red>无法完成传送，目标位置不可用。"
+
+# ---- TPA / TPAHere ----
+tpa:
+  sent: "<green>已向 <yellow><player></yellow> 发送了传送请求。"
+  sent-here: "<green>已请求 <yellow><player></yellow> 传送到你这里。"
+  not-online: "<red>玩家 <yellow><player></yellow> 不在线。"
+  self: "<red>你不能向自己发起传送请求。"
+  cooldown: "<red>你发起请求过于频繁，请稍后再试。"
+  # 仅在“接受请求”但发起者已离线时提示
+  sender-offline: "<red>对方此时并不在线，因此无法传送。"
+  no-requests: "<red>当前没有收到任何传送请求。"
+  no-request-from: "<red>没有收到来自 <yellow><player></yellow> 的传送请求。"
+  request-expired: "<red>该传送请求已过期。"
+  already-accepted: "<red>该传送请求已处理。"
+  accepted-sender: "<green>对方已接受你的传送请求。"
+  accepted-receiver: "<green>你已接受 <yellow><player></yellow> 的传送请求。"
+  denied-sender: "<gray>对方拒绝了你的传送请求。"
+  denied-receiver: "<gray>你已拒绝 <yellow><player></yellow> 的传送请求。"
+  request-expired-sender: "<gray>你发给 <yellow><player></yellow> 的传送请求已过期。"
+  request-replaced: "<gray>由于你发起了新请求，之前发送给 <yellow><player></yellow> 的请求已取消。"
+  target-world-denied: "<red>禁止跨世界传送。"
+  deny-cooldown: "<red>对方刚刚拒绝了你的请求，请在 <yellow><seconds></yellow> 秒后再试。"
+  tpaall-sent: "<green>已向 <yellow><count></yellow> 名在线玩家发送 TPAHere 请求。"
+  tpaall-none: "<red>当前没有其他在线玩家。"
+  # Java 客户端接收方提示：第二行为可点击按钮
+  # {target} 会被替换为发起请求的玩家名，使点击按钮精确处理该请求
+  received-java:
+    tpa:
+      - "<gray>[<yellow>←</yellow>] <gold><player></gold> 请求传送到你的位置"
+      - "<click:run_command:'/ta {target}'><dark_green>[✓ 接受]</dark_green></click> <click:run_command:'/td {target}'><dark_red>[✕ 拒绝]</dark_red></click>"
+    tpahere:
+      - "<gray>[<yellow>→</yellow>] <gold><player></gold> 请求你传送到他的位置"
+      - "<click:run_command:'/ta {target}'><dark_green>[✓ 接受]</dark_green></click> <click:run_command:'/td {target}'><dark_red>[✕ 拒绝]</dark_red></click>"
+  # Geyser 基岩版接收方提示：无法点击，改用指令提示
+  received-bedrock:
+    tpa:
+      - "<gray>[←] <player> 请求传送到你的位置"
+      - "/ta 接受，/td 拒绝（可在指令后加玩家名）"
+    tpahere:
+      - "<gray>[→] <player> 请求你传送到他的位置"
+      - "/ta 接受，/td 拒绝（可在指令后加玩家名）"
+
+# ---- Home ----
+home:
+  set: "<green>已设置家 <yellow><name></yellow>。"
+  updated: "<green>家 <yellow><name></yellow> 的位置已更新。"
+  removed: "<green>已删除家 <yellow><name></yellow>。"
+  limit: "<red>你已达到家数量上限（<limit>），请先删除一些家。"
+  not-found: "<red>没有找到名为 <yellow><name></yellow> 的家。"
+  no-homes: "<red>你还没有设置任何家，使用 <yellow>/sethome</yellow> 创建一个吧。"
+  target-no-homes: "<red>该玩家还没有任何家。"
+  target-not-found: "<red>没有找到 <yellow><player></yellow> 名为 <yellow><name></yellow> 的家。"
+  invalid-name: "<red>家名称不合法。"
+  name-too-long: "<red>家名称过长（最长 <limit> 个字符）。"
+  name-exists: "<red>已经存在名为 <yellow><name></yellow> 的家。"
+  teleported: "<green>已传送到家 <yellow><name></yellow>。"
+  rename-success: "<green>家已改名为 <yellow><name></yellow>。"
+
+# ---- /back 与 /dback ----
+back:
+  no-location: "<red>没有可以返回的位置。"
+  teleported: "<green>已返回上一次的位置。"
+  no-death-location: "<red>没有记录到你的死亡地点。"
+  teleported-death: "<green>已返回上一次死亡的地点。"
+
+# ---- 管理指令 ----
+admin:
+  reload: "<green>RiverTeleport 的配置与语言文件已重新加载。"
+
+# ---- Warp ----
+warp:
+  set: "<green>已设置传送点 <yellow><name></yellow>。"
+  removed: "<green>已删除传送点 <yellow><name></yellow>。"
+  not-found: "<red>没有找到名为 <yellow><name></yellow> 的传送点。"
+  invalid-name: "<red>传送点名称不合法。"
+  name-too-long: "<red>传送点名称过长（最长 <limit> 个字符）。"
+  teleported: "<green>已传送到传送点 <yellow><name></yellow>。"

@@ -1,0 +1,85 @@
+# RiverTeleport Dialog 文本（Adventure MiniMessage 格式）
+# 占位符同样使用 <name> 形式：<player> <name> <page> <pages> <count> <world> <x> <y> <z> <time>
+
+common:
+  close: "<dark_red>✕ 关闭"
+  back: "<yellow>← 返回"
+  prev-page: "<gray>◀ 上一页"
+  next-page: "<gray>下一页 ▶"
+  page-info: "<gray>第 <page> / <pages> 页"
+  cancel: "<gray>取消"
+
+# ---- TPA 菜单（一级：在线玩家列表 + 搜索/翻页/清空按钮）----
+tpa-menu:
+  title: "<dark_gray>玩家互传 (TPA)"
+  search-button: "<green>搜索玩家"
+  search-tooltip: "打开玩家搜索界面"
+  clear-search: "<gray>✕ 清除搜索"
+  active-search: "<gray>正在搜索：<yellow><query></yellow>"
+  player-tooltip: "点击查看对 <player> 的操作"
+  empty: "<gray>没有匹配的在线玩家"
+
+# ---- TPA 搜索二级界面（一个输入框 + 仅一个确定按钮）----
+tpa-search:
+  title: "<dark_gray>搜索玩家"
+  hint: "<gray>输入玩家名称的一部分，点击确定开始搜索"
+  input: "玩家名称"
+  confirm: "<green>确定"
+
+# ---- 玩家二级菜单（申请 TPA / TPAHere）----
+player-menu:
+  title: "<dark_gray><player>"
+  body-line: "<white>选择要对 <yellow><player></yellow> 执行的操作"
+  tpa-button: "<green>申请传送过去"
+  tpahere-button: "<aqua>申请 TA 传送过来"
+  player-offline: "<red>该玩家已不在线。"
+
+# ---- 家菜单（一级：家列表，不分页）----
+home-menu:
+  title: "<dark_gray>我的家 <dark_gray>(共 <count> 个)"
+  empty: "<gray>你还没有家"
+  row: "<name>"
+  row-newest-tag: "<dark_gray>(最近)"
+  row-tooltip: "世界：<world>\n坐标：<coords>"
+
+# 管理员查看他人家的菜单标题
+home-menu-other:
+  title: "<yellow><player> 的家 <dark_gray>(共 <count> 个)"
+  empty: "<gray>该玩家还没有家"
+
+# ---- /dback 死亡地点选择 ----
+dback-menu:
+  title: "<gold>选择要返回的死亡地点"
+  hint: "<gray>点击一条记录传送过去"
+  row: "<yellow>#<index></yellow> <gray><world> <coords></gray>"
+  row-tooltip: "死亡时间：<time>"
+
+# ---- 新建家 ----
+home-create:
+  button: "<green>➕ 新建家"
+  title: "<gold>新建一个家"
+  input-label: "家名称（留空则使用默认名）"
+  confirm-button: "<green>确定"
+  cancel-button: "<gray>取消"
+
+# ---- 家详情菜单 ----
+home-detail:
+  title: "<gold>家：<name>"
+  body: "世界：<world>\n坐标：<coords>\n设置时间：<time>"
+  teleport-button: "<dark_green>传送"
+  rename-button: "<blue>编辑名称"
+  delete-button: "<red>删除"
+
+# ---- 修改家名称 ----
+home-rename:
+  title: "<gold>修改家名称"
+  input-label: "新的家名称"
+  confirm-button: "<green>确定"
+  cancel-button: "<gray>取消"
+
+# ---- 删除家确认 ----
+home-delete:
+  title: "<red>删除家"
+  body: "确定要删除家 <yellow><name></yellow> 吗？此操作不可恢复。"
+  confirm-button: "<dark_red>删除"
+  cancel-button: "<gray>取消"
