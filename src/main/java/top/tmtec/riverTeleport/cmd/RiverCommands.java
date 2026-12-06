@@ -108,7 +108,7 @@ public final class RiverCommands implements TabExecutor {
             reload(sender);
             return true;
         }
-        sender.sendMessage(Lang.parse("<red>用法: /riverteleport reload"));
+        Lang.sendRaw(sender, "<red>用法: /riverteleport reload");
         return true;
     }
 
@@ -188,7 +188,7 @@ public final class RiverCommands implements TabExecutor {
     private boolean delHome(CommandSender sender, String[] args) {
         return playerOnly(sender, player -> {
             if (args.length == 0) {
-                player.sendMessage(Lang.parse("<red>用法: /delhome <家名称>"));
+                Lang.sendRaw(player, "<red>用法: /delhome <家名称>");
                 return;
             }
             String name = String.join(" ", args);
@@ -203,7 +203,7 @@ public final class RiverCommands implements TabExecutor {
     private boolean editHome(CommandSender sender, String[] args) {
         return playerOnly(sender, player -> {
             if (args.length == 0) {
-                player.sendMessage(Lang.parse("<red>用法: /edithome <家名称>"));
+                Lang.sendRaw(player, "<red>用法: /edithome <家名称>");
                 return;
             }
             String name = String.join(" ", args);
@@ -222,7 +222,7 @@ public final class RiverCommands implements TabExecutor {
     private boolean tpaRequest(CommandSender sender, String[] args, boolean here) {
         return playerOnly(sender, player -> {
             if (args.length == 0) {
-                player.sendMessage(Lang.parse(here ? "<red>用法: /tpahere <玩家>" : "<red>用法: /tpa <玩家>"));
+                Lang.sendRaw(player, here ? "<red>用法: /tpahere <玩家>" : "<red>用法: /tpa <玩家>");
                 return;
             }
             Player target = plugin.getServer().getPlayer(args[0]);
@@ -244,9 +244,9 @@ public final class RiverCommands implements TabExecutor {
             WarpManager warps = plugin.warps();
             if (args.length == 0) {
                 List<String> names = warps.all().stream().map(Warp::name).collect(Collectors.toList());
-                player.sendMessage(Lang.parse(names.isEmpty()
+                Lang.sendRaw(player, names.isEmpty()
                         ? "<red>当前没有传送点。"
-                        : "<yellow>传送点: <white>" + String.join(", ", names)));
+                        : "<yellow>传送点: <white>" + String.join(", ", names));
                 return;
             }
             String name = String.join(" ", args);
@@ -268,7 +268,7 @@ public final class RiverCommands implements TabExecutor {
     private boolean setWarp(CommandSender sender, String[] args) {
         return playerOnly(sender, player -> {
             if (args.length == 0) {
-                player.sendMessage(Lang.parse("<red>用法: /setwarp <名称>"));
+                Lang.sendRaw(player, "<red>用法: /setwarp <名称>");
                 return;
             }
             String name = Names.sanitize(String.join(" ", args), maxWarpNameLength());
@@ -284,7 +284,7 @@ public final class RiverCommands implements TabExecutor {
     private boolean delWarp(CommandSender sender, String[] args) {
         return playerOnly(sender, player -> {
             if (args.length == 0) {
-                player.sendMessage(Lang.parse("<red>用法: /delwarp <名称>"));
+                Lang.sendRaw(player, "<red>用法: /delwarp <名称>");
                 return;
             }
             String name = String.join(" ", args);

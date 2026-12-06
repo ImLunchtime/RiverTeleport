@@ -10,8 +10,8 @@ import top.tmtec.riverTeleport.manager.HomeManager;
 import top.tmtec.riverTeleport.manager.TeleportManager;
 import top.tmtec.riverTeleport.manager.TpaManager;
 import top.tmtec.riverTeleport.manager.WarpManager;
+import top.tmtec.riverTeleport.menu.BedrockMenu;
 import top.tmtec.riverTeleport.menu.Dialogs;
-import top.tmtec.riverTeleport.menu.Forms;
 import top.tmtec.riverTeleport.menu.Menus;
 import top.tmtec.riverTeleport.storage.Store;
 import top.tmtec.riverTeleport.util.Lang;
@@ -35,7 +35,6 @@ public final class RiverTeleport extends JavaPlugin {
     private DeathManager deathManager;
     private BackManager backManager;
     private Dialogs dialogs;
-    private Forms forms;
     private Menus menus;
 
     public static RiverTeleport instance() {
@@ -71,8 +70,23 @@ public final class RiverTeleport extends JavaPlugin {
         backManager = new BackManager(this, teleportManager, deathManager);
         teleportManager.setBackManager(backManager);
         dialogs = new Dialogs(this, homeManager, tpaManager, teleportManager, deathManager);
-        forms = new Forms(this, homeManager, tpaManager, teleportManager, deathManager);
-        menus = new Menus(dialogs, forms, deathManager);
+        // Floodgate is optional. Forms (and the Cumulus classes it references) is
+        // loaded reflectively ONLY when Floodgate is present, so the plugin
+        // enables cleanly on servers without it — no class-loading/linkage error.
+        BedrockMenu bedrockMenus = null;
+        if (top.tmtec.riverTeleport.util.Bedrock.floodgateLoaded()) {
+            try {
+                Class<?> formsClass = Class.forName("top.tmtec.riverTeleport.menu.Forms");
+                java.lang.reflect.Constructor<?> ctor = formsClass.getConstructor(
+                        RiverTeleport.class, HomeManager.class, TpaManager.class,
+                        TeleportManager.class, DeathManager.class);
+                bedrockMenus = (BedrockMenu) ctor.newInstance(
+                        this, homeManager, tpaManager, teleportManager, deathManager);
+            } catch (Throwable t) {
+                getLogger().warning("Floodgate Form 菜单不可用，基岩版菜单将不可用: " + t);
+            }
+        }
+        menus = new Menus(dialogs, bedrockMenus, deathManager);
 
         // Commands + listeners.
         new RiverCommands(this).register();
@@ -135,10 +149,6 @@ public final class RiverTeleport extends JavaPlugin {
 
     public Dialogs dialogs() {
         return dialogs;
-    }
-
-    public Forms forms() {
-        return forms;
     }
 
     public Menus menus() {

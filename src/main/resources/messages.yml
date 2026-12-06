@@ -3,6 +3,8 @@
 # 支持点击事件：<click:run_command:'/命令'>文字</click>  悬停提示：<hover:show_text:'文字'>文字</hover>
 # 占位符使用 <name> 形式，如 <player> <name> <seconds> <world> <x> <y> <z> <limit> <count> <time>
 
+# 聊天消息前缀：会自动加在每条插件聊天消息前面（指令提示、传送提示、TPA 提示等）。
+# 留空（prefix: ""）即可关闭前缀。Dialog / Form 菜单文本不会加此前缀。
 prefix: "<gray>[<aqua>RiverTP</aqua>] "
 
 errors:

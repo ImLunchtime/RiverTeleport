@@ -153,7 +153,7 @@ public final class TpaManager {
             raw = path;
         }
         raw = raw.replace("{target}", sender.getName());
-        target.sendMessage(Lang.parse(raw, Lang.pl("player", sender.getName())));
+        target.sendMessage(Lang.withPrefix(Lang.parse(raw, Lang.pl("player", sender.getName()))));
     }
 
     /** Plays the configured alert sound to the receiver, on their own region thread. */

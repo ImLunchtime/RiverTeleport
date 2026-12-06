@@ -28,16 +28,16 @@
 | --- | --- |
 | 服务端 | Paper 或 Folia 1.21.11（`api-version` 为 1.21.11） |
 | Java | 21 |
-| 基岩版支持（可选） | Geyser-Spigot + Floodgate；Geyser 仅用于检测基岩玩家 |
+| 基岩版支持（可选） | Geyser-Spigot + Floodgate；两者均为**可选项** |
 | 客户端 | Minecraft ≥ 1.21.6 |
 
-> 未安装 Floodgate 时，基岩版玩家会被提示“菜单需要 Floodgate”，只能使用指令形式；Java 玩家不受影响。
+> Floodgate 为**可选依赖**：未安装时插件仍可正常启用，Java 玩家不受影响，基岩版玩家会收到“菜单需要 Floodgate”的提示并可继续使用指令；安装后基岩版玩家使用原生 Form 菜单。
 
 ## 构建
 
-编译时需要 **Floodgate 插件 jar**（其中包含 Floodgate API 与 GeyserMC Cumulus）：
+编译时需要 **Floodgate 插件 jar**（其中包含 Floodgate API 与 GeyserMC Cumulus；仅编译期使用，不会打包进产物）：
 
-1. 将 `floodgate-spigot.jar` 放入 `run/plugins/`（或修改 `build.gradle.kts` 中的依赖路径/坐标）；
+1. 将 `floodgate-spigot.jar` 放入 `libs/`（推荐；`libs/` 已被 `.gitignore` 排除），或放入 `run/plugins/`；
 2. 执行：
 
    ```bash
@@ -66,6 +66,18 @@
 | `data.db` | SQLite 数据库（自动创建） |
 
 文本使用 [Adventure MiniMessage](https://docs.advntr.dev/minimessage/format.html) 格式；**占位符采用尖括号形式（如 `<player>`、`<name>`），不是 `{player}`**。
+
+### 聊天前缀
+
+`messages.yml` 顶部的 `prefix` 会自动加在**每条插件聊天消息**前面（指令提示、传送提示、TPA 提示等）：
+
+```yaml
+prefix: "<gray>[<aqua>RiverTP</aqua>] "
+```
+
+- 想自定义就改这一行（支持 MiniMessage 颜色/格式）；
+- 想关闭前缀，设为 `prefix: ""`；
+- Dialog / Form 菜单内的文本**不会**加此前缀（它们不是聊天消息）。
 
 修改配置或文案后，可执行 `/riverteleport reload` 热重载。
 

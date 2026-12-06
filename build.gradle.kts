@@ -14,9 +14,12 @@ dependencies {
     implementation("org.xerial:sqlite-jdbc:3.53.2.1")
     // Floodgate API + GeyserMC Cumulus forms, provided at runtime by the Floodgate
     // plugin (see softdepend in plugin.yml). Compile-only — never bundled.
-    // When building outside this repo's run/ layout, replace with
-    // compileOnly("org.geysermc.floodgate:floodgate-api:<ver>") + the Cumulus artifact.
-    compileOnly(files("run/plugins/floodgate-spigot.jar"))
+    // Prefer libs/ (stable, independent of the runtime plugins folder); fall back
+    // to the local dev server's plugins folder.
+    compileOnly(files(
+        if (file("libs/floodgate-spigot.jar").exists()) "libs/floodgate-spigot.jar"
+        else "run/plugins/floodgate-spigot.jar"
+    ))
 }
 
 java {

@@ -2,8 +2,10 @@ package top.tmtec.riverTeleport.menu;
 
 import org.geysermc.cumulus.component.InputComponent;
 import org.geysermc.cumulus.form.CustomForm;
+import org.geysermc.cumulus.form.Form;
 import org.geysermc.cumulus.form.ModalForm;
 import org.geysermc.cumulus.form.SimpleForm;
+import org.geysermc.floodgate.api.FloodgateApi;
 import top.tmtec.riverTeleport.RiverTeleport;
 import top.tmtec.riverTeleport.manager.DeathManager;
 import top.tmtec.riverTeleport.manager.HomeManager;
@@ -11,7 +13,6 @@ import top.tmtec.riverTeleport.manager.TeleportManager;
 import top.tmtec.riverTeleport.manager.TpaManager;
 import top.tmtec.riverTeleport.model.Death;
 import top.tmtec.riverTeleport.model.Home;
-import top.tmtec.riverTeleport.util.Bedrock;
 import top.tmtec.riverTeleport.util.Lang;
 import top.tmtec.riverTeleport.util.Names;
 import top.tmtec.riverTeleport.util.Tasks;
@@ -35,7 +36,7 @@ import java.util.UUID;
  * viewer's region thread; handlers only capture UUIDs and re-dispatch through
  * {@link #schedule(UUID, Runnable)}.</p>
  */
-public final class Forms {
+public final class Forms implements BedrockMenu {
 
     private final RiverTeleport plugin;
     private final HomeManager homes;
@@ -449,8 +450,14 @@ public final class Forms {
         }
     }
 
-    private void send(Player viewer, org.geysermc.cumulus.form.Form form) {
-        Bedrock.sendForm(viewer, form);
+    private void send(Player viewer, Form form) {
+        // This class is only ever loaded when Floodgate is enabled (see RiverTeleport#onEnable),
+        // so direct references to the Floodgate API are safe here.
+        try {
+            FloodgateApi.getInstance().sendForm(viewer.getUniqueId(), form);
+        } catch (Throwable t) {
+            plugin.getLogger().warning("发送基岩版 Form 失败: " + t.getMessage());
+        }
     }
 
     private static String form(String path, net.kyori.adventure.text.minimessage.tag.resolver.TagResolver... resolvers) {

@@ -3,20 +3,23 @@ package top.tmtec.riverTeleport.util;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
-import org.geysermc.cumulus.form.Form;
-import org.geysermc.floodgate.api.FloodgateApi;
 
 import java.lang.reflect.Method;
 import java.util.UUID;
 
 /**
- * Bedrock platform detection and native Form sending.
+ * Bedrock platform detection.
  *
- * <p>Floodgate (soft dependency) is the preferred path: when present its API is
- * used both to recognise Bedrock players and to send GeyserMC Cumulus Forms. If
- * Floodgate is missing we fall back to a reflective Geyser check purely for
- * detection (so chat messages can pick the Bedrock variant), but menus are
- * refused because there is no working Form transport.</p>
+ * <p>Floodgate and Geyser are both <b>optional</b>: this class deliberately
+ * references their classes only through reflection, so the plugin loads and
+ * enables even when neither is installed.</p>
+ *
+ * <ul>
+ *   <li>{@link #floodgateLoaded()} — whether the Floodgate plugin is enabled;</li>
+ *   <li>{@link #canUseForms(Player)} — Bedrock player <i>and</i> Floodgate present,
+ *       i.e. native Form menus are available;</li>
+ *   <li>{@link #isBedrock(Player)} — Floodgate first, then a reflective Geyser check.</li>
+ * </ul>
  */
 public final class Bedrock {
 
@@ -24,8 +27,12 @@ public final class Bedrock {
     }
 
     // ------------------------------------------------------------------
-    // Floodgate (compile-time dependency, guarded by plugin presence)
+    // Floodgate (optional, reflective)
     // ------------------------------------------------------------------
+
+    private static boolean floodgateResolved = false;
+    private static Method floodgateGetInstance;
+    private static Method floodgateIsPlayer;
 
     public static boolean floodgateLoaded() {
         Plugin floodgate = Bukkit.getPluginManager().getPlugin("floodgate");
@@ -38,21 +45,29 @@ public final class Bedrock {
             return false;
         }
         try {
-            return FloodgateApi.getInstance().isFloodgatePlayer(player.getUniqueId());
+            resolveFloodgate();
+            if (floodgateGetInstance == null || floodgateIsPlayer == null) {
+                return false;
+            }
+            Object api = floodgateGetInstance.invoke(null);
+            return api != null && Boolean.TRUE.equals(floodgateIsPlayer.invoke(api, player.getUniqueId()));
         } catch (Throwable t) {
             return false;
         }
     }
 
-    /** Sends a Cumulus form to a Floodgate (Bedrock) player. */
-    public static boolean sendForm(Player player, Form form) {
-        if (player == null || !canUseForms(player)) {
-            return false;
+    private static void resolveFloodgate() {
+        if (floodgateResolved) {
+            return;
         }
+        floodgateResolved = true;
         try {
-            return FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
+            Class<?> apiClass = Class.forName("org.geysermc.floodgate.api.FloodgateApi");
+            floodgateGetInstance = apiClass.getMethod("getInstance");
+            floodgateIsPlayer = apiClass.getMethod("isFloodgatePlayer", UUID.class);
         } catch (Throwable t) {
-            return false;
+            floodgateGetInstance = null;
+            floodgateIsPlayer = null;
         }
     }
 
@@ -72,32 +87,32 @@ public final class Bedrock {
 
     // ---- reflective Geyser detection ----
 
-    private static boolean resolved = false;
+    private static boolean geyserResolved = false;
     private static boolean geyserPresent = false;
-    private static Method apiMethod;
-    private static Method connectionByUuid;
+    private static Method geyserApiMethod;
+    private static Method geyserConnectionByUuid;
 
     private static boolean geyserBedrock(Player player) {
-        resolveOnce();
+        resolveGeyser();
         if (!geyserPresent || player == null) {
             return false;
         }
         try {
-            Object api = apiMethod.invoke(null);
+            Object api = geyserApiMethod.invoke(null);
             if (api == null) {
                 return false;
             }
-            return connectionByUuid.invoke(api, player.getUniqueId()) != null;
+            return geyserConnectionByUuid.invoke(api, player.getUniqueId()) != null;
         } catch (Throwable t) {
             return false;
         }
     }
 
-    private static void resolveOnce() {
-        if (resolved) {
+    private static void resolveGeyser() {
+        if (geyserResolved) {
             return;
         }
-        resolved = true;
+        geyserResolved = true;
         try {
             geyserPresent = Bukkit.getPluginManager().isPluginEnabled("Geyser-Spigot")
                     || Bukkit.getPluginManager().isPluginEnabled("Geyser");
@@ -105,13 +120,15 @@ public final class Bedrock {
                 return;
             }
             Class<?> apiClass = Class.forName("org.geysermc.geyser.api.GeyserApi");
-            apiMethod = apiClass.getMethod("api");
-            connectionByUuid = apiClass.getMethod("connectionByUuid", UUID.class);
-            if (connectionByUuid.getReturnType() == Void.TYPE) {
+            geyserApiMethod = apiClass.getMethod("api");
+            geyserConnectionByUuid = apiClass.getMethod("connectionByUuid", UUID.class);
+            if (geyserConnectionByUuid.getReturnType() == Void.TYPE) {
                 geyserPresent = false;
             }
         } catch (Throwable t) {
             geyserPresent = false;
+            geyserApiMethod = null;
+            geyserConnectionByUuid = null;
         }
     }
 }

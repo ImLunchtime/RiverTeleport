@@ -82,10 +82,26 @@ public final class Lang {
         }
     }
 
-    /** A parsed message from messages.yml. Falls back to a visible placeholder path. */
+    /**
+     * Prepends the configured {@code prefix} from messages.yml. Set
+     * {@code prefix: ""} to disable it. Dialog/Form menu text intentionally does
+     * <b>not</b> get the chat prefix.
+     */
+    public static Component withPrefix(Component message) {
+        String rawPrefix = raw(MESSAGES, "prefix");
+        if (rawPrefix == null || rawPrefix.isEmpty()) {
+            return message;
+        }
+        return parse(rawPrefix).append(message);
+    }
+
+    /** A parsed message from messages.yml, including the configured chat prefix. */
     public static Component msg(String path, TagResolver... resolvers) {
         String raw = raw(MESSAGES, path);
-        return raw == null ? parse("<red>[missing message] " + path, resolvers) : parse(raw, resolvers);
+        Component body = raw == null
+                ? parse("<red>[missing message] " + path, resolvers)
+                : parse(raw, resolvers);
+        return withPrefix(body);
     }
 
     /** A parsed text from dialog.yml. Falls back to a visible placeholder path. */
@@ -108,5 +124,10 @@ public final class Lang {
         if (c != Component.empty()) {
             sender.sendMessage(c);
         }
+    }
+
+    /** Sends an ad-hoc MiniMessage string (with the chat prefix). */
+    public static void sendRaw(CommandSender sender, String text, TagResolver... resolvers) {
+        sender.sendMessage(withPrefix(parse(text, resolvers)));
     }
 }
